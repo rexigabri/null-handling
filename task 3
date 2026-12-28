@@ -1,0 +1,32 @@
+import pandas as pd
+
+# Load original dataset
+df = pd.read_excel("PowerBI_All_Topics_Practice_Dataset.xlsx",
+                   sheet_name="RawSales_Practice")
+
+# Find all rows containing null values
+null_records = df[df.isnull().any(axis=1)]
+
+print("Rows containing null values:")
+print(null_records)
+
+# Count original records
+print("\nOriginal records:", len(df))
+
+# Remove rows where ProductName is null
+df = df.dropna(subset=["ProductName"])
+
+# Count remaining records
+print("Remaining records:", len(df))
+
+# Count removed records
+print("Removed records:", len(null_records[
+    null_records["ProductName"].isnull()
+]))
+
+# Verify
+print("\nRemaining ProductName null values:")
+print(df["ProductName"].isnull().sum())
+
+# Save final dataset
+df.to_excel("Sales_Null_Removed.xlsx", index=False)
