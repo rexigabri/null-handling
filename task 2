@@ -1,0 +1,28 @@
+import pandas as pd
+
+# Load dataset
+df = pd.read_excel("PowerBI_All_Topics_Practice_Dataset.xlsx",
+                   sheet_name="RawSales_Practice")
+
+# Display before replacement
+print("Before replacement:")
+print(df.isnull().sum())
+
+# Replace SalesAmount null values with 0
+df["SalesAmount"] = pd.to_numeric(
+    df["SalesAmount"], errors="coerce"
+).fillna(0)
+
+# Replace ProductName null values with Unknown
+df["ProductName"] = df["ProductName"].fillna("Unknown")
+
+# Display after replacement
+print("\nAfter replacement:")
+print(df[["SalesAmount", "ProductName"]])
+
+# Verify null values
+print("\nRemaining null values:")
+print(df[["SalesAmount", "ProductName"]].isnull().sum())
+
+# Save cleaned dataset
+df.to_excel("Cleaned_Sales.xlsx", index=False)
