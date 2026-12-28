@@ -1,0 +1,30 @@
+import pandas as pd
+
+# Load Excel dataset
+df = pd.read_excel("PowerBI_All_Topics_Practice_Dataset.xlsx",
+                   sheet_name="RawSales_Practice")
+
+# Display dataset
+print(df)
+
+# Display dataset information
+df.info()
+
+# Find null values in each column
+print("\nNull values:")
+print(df.isnull().sum())
+
+# Identify columns containing null values
+print("\nColumns containing null values:")
+print(df.columns[df.isnull().any()].tolist())
+
+# Find total empty values
+print("\nTotal empty values:")
+print(df.isnull().sum().sum())
+
+# Identify invalid SalesAmount values
+sales = pd.to_numeric(df["SalesAmount"], errors="coerce")
+
+errors = df["SalesAmount"].notna() & sales.isna()
+
+print("\nTotal errors:", errors.sum())
